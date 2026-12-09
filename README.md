@@ -2,6 +2,8 @@
 
 https://h-otk.github.io/
 
+https://hrk-portfolio.duckdns.org/
+
 GitHub Pages で動くポートフォリオサイトのひな形です。IT 系の作品集にもイラストレーターのポートフォリオにも使えます。
 **編集するのは `content/` フォルダの中だけ**です（`assets/` はシステム部分なので通常は触りません）。
 
