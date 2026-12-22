@@ -128,7 +128,7 @@
 
   "assets": {
     "_説明": "imageBaseUrl: 作品画像などを自分のサーバから配信する場合の URL（例 https://example.com/portfolio/ 。最後は / ）。サーバ側には content/ 以下と同じフォルダ構成で画像を置きます。空欄なら GitHub から配信。imageReferrer: 画像取得時のリファラー（サーバ側で直リンク防止にリファラーを使うなら origin）。fallbackImage: 画像が読めなかったときの代替画像。",
-    "imageBaseUrl": "",
+    "imageBaseUrl": "https://minicdn.duckdns.org/",
     "imageReferrer": "origin",
     "fallbackImage": "assets/img/fallback.svg"
   },

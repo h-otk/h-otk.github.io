@@ -149,12 +149,11 @@ class Resolver:
         target = (ROOT / value.lstrip("/")) if value.startswith("/") else (folder / value)
         target = target.resolve()
         path = target.relative_to(ROOT).as_posix() if target.is_relative_to(ROOT) else value
-        if self.base:
-            return self.base + path  # 外部サーバ側にも同じフォルダ構成で置く
         if not target.is_file():
             errors.append(f"{rel(source)}: 画像が見つかりません -> {value}（大文字・小文字も区別されます）")
-            return path
-        return f"{path}?v={file_hash(target)}"
+            return (self.base + path) if self.base else path
+        # 外部サーバ配信時も同じフォルダ構成（GitHub から同期）なので、同じ内容ハッシュを付ける
+        return f"{self.base}{path}?v={file_hash(target)}"
 
 
 def render(body: str, conf: dict, folder: Path, source: Path, resolve: Resolver) -> str:
